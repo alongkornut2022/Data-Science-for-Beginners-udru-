@@ -1,0 +1,100 @@
+
+1. Link ไฟล์ Train Dataset และ Test Dataset 
+
+1.1 Train Dataset
+https://drive.google.com/file/d/1VJFI9XE4_sj8CqNlSSMS6-TQ5ILHr3ff/view?usp=drive_link
+
+1.2 Test Dataset
+https://drive.google.com/file/d/1IfDwC42YZUPCjrHfgdyEmWsk28PaDNpc/view?usp=drive_link
+
+
+***************************************
+
+2. Link ไฟล์ Run Train โมเดล
+
+2.1 Machine Learning
+https://drive.google.com/file/d/1kyLi9gPkGJXZ4ssqgQu8pVTXC1b3inDS/view?usp=drive_link
+
+
+2.2 Deep Learning
+https://drive.google.com/file/d/1lecfUC05Wza1Pn1byYxyxIdz491V0OL7/view?usp=drive_link
+
+
+***************************************
+
+3. Link ไฟล์ Run test โมเดล (Deploy)
+
+- Machine Learning และ Deep Learning ใช้ร่วมกัน
+https://drive.google.com/file/d/1FvrI6OtecZL2fx8a_ntWn8xE5dOssoE3/view?usp=drive_link
+
+
+**************************************
+
+
+4. Link เก็บไฟล์ บันทึก Model และ บันทึก Scaler
+
+4.1 Machine Learning Model
+
+(1) KNN
+https://drive.google.com/file/d/1CGS-gcn-qVhSXir_oRz3dAVcKiYApIMg/view?usp=drive_link
+
+(2) KNN IG
+https://drive.google.com/file/d/1_wHYh9WrVGXyyx0OXluEkBMOLQubqZkH/view?usp=drive_link
+
+(3) KNN IG Outlier
+https://drive.google.com/file/d/1IKamzRgxSx_A0cCLRLsaCYHCGGLxWCQh/view?usp=drive_link
+
+(4) DT
+https://drive.google.com/file/d/1bP5dYewXvt3OBfOHBmtbYXg_5WJnfOnD/view?usp=drive_link
+
+(5) SVC
+https://drive.google.com/file/d/1LAUNlxxzEKxVxHPbGyHeMWHtDA_Z9A0-/view?usp=drive_link
+
+(6) SVC (class weight)
+https://drive.google.com/file/d/1RVlF2jytf68sx006RKytmOEiiL_jUadu/view?usp=drive_link
+
+(7) Logistic Regression
+https://drive.google.com/file/d/1AYMMAlNYLzqUDt8r2BFMjA2mhNx7RPml/view?usp=drive_link
+
+(8) Logistic Regression (class weight)
+https://drive.google.com/file/d/1oA2E1hBil4C2f5fA4zx6nZ5sosYUDJrJ/view?usp=drive_link
+
+(9) Random Forest
+https://drive.google.com/file/d/1yrYBfXIm7__-48uyS1j_quG_y6ND3o3G/view?usp=drive_link
+
+
+4.2 Deep Learning Model
+
+(10) MLP
+
+https://drive.google.com/file/d/1xQaRCmyra81738UrNDXlLl0QnTA6vWyd/view?usp=drive_link
+
+(11) MLP (recall)
+
+https://drive.google.com/file/d/14vDjjPfeT82SHMr_BYOhYRO9OoYY309-/view?usp=drive_link
+
+
+4.3 Scaler Machine Learning
+
+KNN, DT, SVC, SVC(class weight), Logistic Regression, Logistic Regression (class weight), Random Forest
+https://drive.google.com/file/d/1aaRs3-hHB5VnpoesWu77xpk65tDFBd0i/view?usp=drive_link
+
+KNN IG
+https://drive.google.com/file/d/1Q3Mjqv3ZQr-wi_syN19U4voYifzjRU5d/view?usp=drive_link
+
+KNN IG Outlier
+https://drive.google.com/file/d/1l6ciG2DZCljEuV_VHv0kR-Nii2Y1e4qF/view?usp=drive_link
+
+
+4.4 Deep Learning
+MLP, MLP (recall)
+https://drive.google.com/file/d/1MHm22YrSRdl1R7ddi7aBGgiLePXCVbfY/view?usp=drive_link
+
+
+
+**************************************
+
+
+
+
+

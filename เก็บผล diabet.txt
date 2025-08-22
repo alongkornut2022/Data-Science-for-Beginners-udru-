@@ -1,0 +1,492 @@
+************************
+ผลการ Train model Diabet
+************************
+
+
+===========
+1. KNN
+===========
+
+k=3                                   
+Train Accuracy: 0.8564356435643564
+Accuracy: 0.6973684210526315
+Precision: 0.7047967180618991
+Recall: 0.6973684210526315
+F1-score: 0.700606405055635
+
+
+k=5
+Train Accuracy: 0.8267326732673267
+Accuracy: 0.7171052631578947
+Precision: 0.715467272570269
+Recall: 0.7171052631578947
+F1-score: 0.7162546903874883
+
+
+k=3 , IG=6                        
+Train Accuracy: 0.8448844884488449
+Accuracy: 0.6907894736842105
+Precision: 0.7086759868421053
+Recall: 0.6907894736842105
+F1-score: 0.6973760477123834
+
+k=3 , IG=7                            ===>>>> Best ***
+Train Accuracy: 0.8712871287128713
+Accuracy: 0.6710526315789473
+Precision: 0.6918282548476454
+Recall: 0.6710526315789473
+F1-score: 0.6786437246963564
+
+
+k=3 , IG=7 , Outlier
+Train Accuracy: 0.8267326732673267
+Accuracy: 0.75
+Precision: 0.7600057175528874
+Recall: 0.75
+F1-score: 0.7538235294117647
+
+
+==========
+2. DT
+==========
+
+dt_classifier = DecisionTreeClassifier(
+    criterion='........',     
+    max_depth=5,              
+    min_samples_split=10,     
+    min_samples_leaf=10,      
+    random_state=42           
+)
+
+'entropy'
+Train Accuracy: 0.8003300330033003
+Accuracy: 0.756578947368421
+Precision: 0.7551838219420578
+Recall: 0.756578947368421
+F1-score: 0.7558470591706296
+
+'entropy', IG = 7
+Train Accuracy: 0.8003300330033003
+Accuracy: 0.75
+Precision: 0.7471962616822431
+Recall: 0.75
+F1-score: 0.748461853978671
+
+'gini'
+Train Accuracy: 0.8036303630363036
+Accuracy: 0.756578947368421
+Precision: 0.7503275233538391
+Recall: 0.756578947368421
+F1-score: 0.7525717547068611
+
+'gini', IG = 7
+Train Accuracy: 0.8003300330033003
+Accuracy: 0.7302631578947368
+Precision: 0.7257608984582669
+Recall: 0.7302631578947368
+F1-score: 0.7277165014377764
+
+-------------------------------
+
+dt_classifier = DecisionTreeClassifier(
+    criterion='........',     
+    max_depth=5,              
+    min_samples_split=10,     
+    min_samples_leaf=5,      
+    random_state=42           
+)
+
+'entropy'
+Train Accuracy: 0.8102310231023102
+Accuracy: 0.756578947368421
+Precision: 0.7551838219420578
+Recall: 0.756578947368421
+F1-score: 0.7558470591706296
+
+'gini'
+Train Accuracy: 0.8201320132013201      ===>>> Best ***
+Accuracy: 0.743421052631579
+Precision: 0.7366854636591479
+Recall: 0.743421052631579
+F1-score: 0.7391972549612863
+
+'gini', IG=8
+Train Accuracy: 0.8201320132013201
+Accuracy: 0.7368421052631579
+Precision: 0.7311376371374351
+Recall: 0.7368421052631579
+F1-score: 0.7334535716237633
+
+'gini', IG=3
+Train Accuracy: 0.7805280528052805
+Accuracy: 0.75
+Precision: 0.7404697072838665
+Recall: 0.75
+F1-score: 0.7429592489865586
+
+
+
+===========
+3. SVC
+===========
+
+-------
+Linear
+-------
+
+param_grid = {
+    'C': [0.0001, 0.01, 0.1, 1, 10, 100, 1000, 10000, 100000],
+    'kernel': ['linear']
+}
+
+cv=5
+Best parameters found: {'C': 0.1, 'kernel': 'linear'}
+Train Accuracy: 0.7904290429042904
+Accuracy: 0.743421052631579
+Precision: 0.7391846092503989
+Recall: 0.743421052631579
+F1-score: 0.7409986233188605
+
+
+cv=10
+Best parameters found: {'C': 0.01, 'kernel': 'linear'}
+Train Accuracy: 0.7788778877887789
+Accuracy: 0.7631578947368421
+Precision: 0.7545113635006508
+Recall: 0.7631578947368421
+F1-score: 0.7564877095662134
+
+-------
+RBF
+-------
+
+param_grid = {
+    'C': [0.1, 1, 10, 100, 1000, 10000, 100000],
+    'gamma': [0.001, 0.01, 0.1, 1, 10, 100],
+    'kernel': ['rbf']
+}
+
+cv=5
+Best parameters found: {'C': 1, 'gamma': 0.01, 'kernel': 'rbf'}
+Train Accuracy: 0.7871287128712872
+Accuracy: 0.75
+Precision: 0.7471962616822431
+Recall: 0.75
+F1-score: 0.748461853978671
+
+cv=10                                                                                                           ===>>> Best ***
+Best parameters found: {'C': 1000, 'gamma': 0.001, 'kernel': 'rbf'}
+Train Accuracy: 0.7970297029702971
+Accuracy: 0.756578947368421
+Precision: 0.7503275233538391
+Recall: 0.756578947368421
+F1-score: 0.7525717547068611
+
+-----------------------------
+
+param_grid = {
+    'C': [0.1, 1, 10, 100, 1000, 10000, 100000,],
+    'gamma': [0.0001, 0.001, 0.01, 0.1, 1, 10, 100],
+    'kernel': ['rbf'],
+    'class_weight': [None, 'balanced']                                     
+}
+cv=10 เพิ่ม svc(class_weight)
+Best parameters found: {'C': 1000, 'class_weight': None, 'gamma': 0.001, 'kernel': 'rbf'}
+Train Accuracy: 0.7970297029702971
+Accuracy: 0.756578947368421
+Precision: 0.7503275233538391
+Recall: 0.756578947368421
+F1-score: 0.7525717547068611 
+
+-------------------------------------------------------
+
+param_grid = {
+    'C': [0.1, 1, 10, 100, 1000, 10000, 100000,],
+    'gamma': [0.0001, 0.001, 0.01, 0.1, 1, 10, 100],
+    'kernel': ['rbf']
+}
+cv=10
+IG=7
+Best parameters found: {'C': 10, 'gamma': 0.001, 'kernel': 'rbf'}
+Train Accuracy: 0.7854785478547854
+Accuracy: 0.75
+Precision: 0.7424192485168095
+Recall: 0.75
+F1-score: 0.744949494949495
+
+-------------------------------
+param_grid = {
+    'C': [0.1, 1, 10, 100, 1000, 10000, 100000,],
+    'gamma': [0.0001, 0.001, 0.01, 0.1, 1, 10, 100],
+    'kernel': ['rbf']
+}
+cv=10
+
+Best parameters found: {'C': 100, 'gamma': 0.001, 'kernel': 'rbf'}
+Train Accuracy: 0.7607260726072608
+Accuracy: 0.7368421052631579
+Precision: 0.7511271148818626
+Recall: 0.7368421052631579
+F1-score: 0.7419509752832868
+------------------------------------------------
+
+
+
+
+======================
+4. Logistic Regression
+======================
+
+
+Train Accuracy: 0.7871287128712872         ===>>> Best ***
+Accuracy: 0.743421052631579
+Precision: 0.7391846092503989
+Recall: 0.743421052631579
+F1-score: 0.7409986233188605
+
+IG=7
+Train Accuracy: 0.7821782178217822
+Accuracy: 0.7368421052631579
+Precision: 0.7368421052631579
+Recall: 0.7368421052631579
+F1-score: 0.7368421052631579
+
+IG=2
+Train Accuracy: 0.7722772277227723
+Accuracy: 0.75
+Precision: 0.7446660977170898
+Recall: 0.75
+F1-score: 0.7467808930425753
+
+เพิ่ม class_weight
+Train Accuracy: 0.7574257425742574
+Accuracy: 0.743421052631579
+Precision: 0.7638360620921342
+Recall: 0.743421052631579
+F1-score: 0.7497695243132959
+
+===========================
+5. Random Forest Classifier
+===========================
+
+
+param_grid = {
+    'n_estimators': [100, 200],
+    'max_depth': [None, 5, 10],
+    'min_samples_split': [2, 5],
+    'min_samples_leaf': [1, 2],
+    'class_weight': ['balanced']
+}
+
+cv=5
+Best parameters found: {'class_weight': 'balanced', 'max_depth': 5, 'min_samples_leaf': 2, 'min_samples_split': 5, 'n_estimators': 200}
+Train Accuracy: 0.8448844884488449
+Accuracy: 0.756578947368421
+Precision: 0.7859012450481042
+Recall: 0.756578947368421
+F1-score: 0.763965754187869
+
+cv=10                                                                                  ===>>> Best ***
+Best parameters found: {'class_weight': 'balanced', 'max_depth': 5, 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 200}
+Train Accuracy: 0.8547854785478548            
+Accuracy: 0.743421052631579
+Precision: 0.7683972158657513
+Recall: 0.743421052631579
+F1-score: 0.7505418213687357
+
+Best parameters found: {'class_weight': 'balanced', 'max_depth': 5, 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 200}
+Train Accuracy: 0.8547854785478548
+Accuracy: 0.743421052631579
+Precision: 0.7683972158657513
+Recall: 0.743421052631579
+F1-score: 0.7505418213687357
+
+
+===============
+Deep Learning
+===============
+
+
+k=5
+epochs=10
+batch_size=16
+
+model.add(Dense(32, input_dim=X_scaled.shape[1], activation='relu'))
+    model.add(Dropout(0.2))
+    model.add(Dense(16, activation='relu'))
+    model.add(Dense(8, activation='relu'))
+    model.add(Dense(1, activation='sigmoid'))    
+    
+    model.compile(optimizer=Adam(learning_rate=0.001), loss='binary_crossentropy', metrics=['accuracy'])
+
+Accuracy:  0.8720 ± 0.0183
+Precision: 0.8159 ± 0.0291
+Recall:    0.8148 ± 0.0653
+F1 Score:  0.8134 ± 0.0301
+
+
+---------------------------
+
+    model.add(Input(shape=(X_scaled.shape[1],)))  
+    model.add(Dense(32, activation='relu'))
+    model.add(BatchNormalization())
+    model.add(Dropout(0.3))
+
+    model.add(Dense(16, activation='relu'))
+    model.add(BatchNormalization())
+    model.add(Dropout(0.3))
+
+    model.add(Dense(8, activation='relu'))
+    model.add(Dense(1, activation='sigmoid'))
+
+    model.compile(
+        optimizer=Adam(learning_rate=0.0005),  # 🔧 ปรับ learning rate
+        loss='binary_crossentropy',
+        metrics=['accuracy']
+
+early_stop = EarlyStopping(
+    monitor='val_loss',
+    patience=10,
+    restore_best_weights=True
+)
+
+
+ model.fit(X_train, y_train,
+        validation_split=0.2,
+        epochs=100,
+        batch_size=32,  # 🔧 ปรับ batch size
+        callbacks=[early_stop],
+        verbose=0
+    )
+s
+
+Accuracy:  0.8865 ± 0.0226
+Precision: 0.8367 ± 0.0291
+Recall:    0.8379 ± 0.0534
+F1 Score:  0.8361 ± 0.0278
+
+เอา drop out ออก
+Accuracy:  0.8918 ± 0.0141
+Precision: 0.8339 ± 0.0416
+Recall:    0.8551 ± 0.0393
+F1 Score:  0.8435 ± 0.0297
+
+เอา drop outออก , ปรับ batch size=64                                   ===>>> Best ****
+Accuracy:  0.8918 ± 0.0141
+Precision: 0.8351 ± 0.0389
+Recall:    0.8551 ± 0.0393
+F1 Score:  0.8440 ± 0.0263
+
+
+----------------------------------------------------
+
+
+****************
+จัดอันดับ Accuracy
+****************
+1.  Deep (MLP)  
+Accuracy:  0.8918 ± 0.0141
+Precision: 0.8351 ± 0.0389
+Recall:    0.8551 ± 0.0393
+F1 Score:  0.8440 ± 0.0263
+
+2.  KNN + IG
+Train Accuracy: 0.8729372937293729
+Accuracy: 0.6644736842105263
+Precision: 0.6924246758199848
+Recall: 0.6644736842105263
+F1-score: 0.6737854587129619
+
+3. KNN 
+Train Accuracy: 0.8564356435643564
+Accuracy: 0.6973684210526315
+Precision: 0.7047967180618991
+Recall: 0.6973684210526315
+F1-score: 0.700606405055635
+
+4.  Random Forest + Grid search
+Train Accuracy: 0.8547854785478548         
+Accuracy: 0.743421052631579
+Precision: 0.7683972158657513
+Recall: 0.743421052631579
+F1-score: 0.7505418213687357
+
+5. KNN + IG + Outlier
+Train Accuracy: 0.8267326732673267
+Accuracy: 0.75
+Precision: 0.7600057175528874
+Recall: 0.75
+F1-score: 0.7538235294117647
+
+6. DT
+Train Accuracy: 0.8201320132013201 
+Accuracy: 0.743421052631579
+Precision: 0.7366854636591479
+Recall: 0.743421052631579
+F1-score: 0.7391972549612863
+
+7. SVC + Grid search
+Train Accuracy: 0.7970297029702971
+Accuracy: 0.756578947368421
+Precision: 0.7503275233538391
+Recall: 0.756578947368421
+F1-score: 0.7525717547068611
+
+8. Logistic Regression
+Train Accuracy: 0.7871287128712872       
+Accuracy: 0.743421052631579
+Precision: 0.7391846092503989
+Recall: 0.743421052631579
+F1-score: 0.7409986233188605
+
+9. SVC + Grid search (class weight)
+Train Accuracy: 0.7607260726072608
+Accuracy: 0.7368421052631579
+Precision: 0.7511271148818626
+Recall: 0.7368421052631579
+F1-score: 0.7419509752832868
+
+
+10. Logistic Regression (class weight)
+Train Accuracy: 0.7574257425742574
+Accuracy: 0.743421052631579
+Precision: 0.7638360620921342
+Recall: 0.743421052631579
+F1-score: 0.7497695243132959
+
+
+
+******************
+จัดอันดับ ผลการ Deploy
+******************
+
+1. Random_Forest            ผิด 1 ตัว (ทาย 1 ผิด 1 ตัว)                                
+1. KNN_IG                   ผิด 1 ตัว (ทาย 1 ผิด 1 ตัว)  
+2. KNN_IG_Outlier           ผิด 2 ตัว (ทาย 0,1 ผิดอย่างละ 1 ตัว)                         
+2. KNN                      ผิด 2 ตัว (ทาย 0,1 ผิดอย่างละ 1 ตัว)    
+2. SVC_CW                   ผิด 2 ตัว (ทาย 1 ผิด 2 ตัว)                    
+2. Logistic_Regression_CW   ผิด 2 ตัว (ทาย 1 ผิด 2 ตัว)                    
+3. SVC                      ผิด 3 ตัว (ทาย 1 ผิด 3 ตัว)                    
+3. Logistic_Regression      ผิด 3 ตัว (ทาย 1 ผิด 3 ตัว)                    
+3. Deep (MLP)               ผิด 3 ตัว (ทาย 0 ผิด 1 ตัว, 1 ผิด 2 ตัว)         
+6. DT                       ผิด 5 ตัว (ทาย 1 ผิด ทุกตัว)                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
